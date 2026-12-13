@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Product } from '../../services/shop-state.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './product-card.scss',
   templateUrl: './product-card.html',
 })
-export class ProductCard {}
+export class ProductCard {
+  @Input({ required: true }) product!: Product;
+}

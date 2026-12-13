@@ -1,4 +1,3 @@
-
 <section class="favorites-hero">
   <div class="container">
     <p class="eyebrow">VAŠ IZBOR</p>
@@ -9,31 +8,96 @@
 
 <section class="favorites-section section">
   <div class="container">
-
     <div class="favorites-heading">
       <div>
         <h2>Shranjeni izdelki</h2>
-        <p>{{ favorites.length }} priljubljenih izdelkov</p>
+        <p>{{ shopState.favorites.length }} priljubljenih izdelkov</p>
       </div>
-
-      <a routerLink="/shop" class="button button-outline">
-        NAZAJ V TRGOVINO
-      </a>
+      <a routerLink="/shop" class="button button-outline">NAZAJ V TRGOVINO</a>
     </div>
 
-    <div class="favorites-empty" [hidden]="favorites.length !== 0">
+    <div class="favorites-empty" [hidden]="shopState.favorites.length !== 0">
       <div class="empty-heart">♡</div>
       <h2>Še ničesar niste shranili.</h2>
       <p>Ko boste v trgovini našli izdelek, ki vam je všeč, ga dodajte med priljubljene.</p>
       <a routerLink="/shop" class="button button-dark">RAZIŠČI IZDELKE</a>
     </div>
-    <div class="favorites-grid" [hidden]="favorites.length === 0">
-      <article class="favorite-card">
-        <h3>Priljubljeni izdelki</h3>
-        <p>Ta prikaz je pripravljen za povezavo s seznamom izdelkov.</p>
-      </article>
-    </div>
 
+    <div class="favorites-grid" [hidden]="shopState.favorites.length === 0">
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[0]">
+        <img [src]="shopState.favorites[0]?.image" [alt]="shopState.favorites[0]?.name">
+        <p class="product-category">{{ shopState.favorites[0]?.category }}</p>
+        <h3>{{ shopState.favorites[0]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[0]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(0)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(0)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[1]">
+        <img [src]="shopState.favorites[1]?.image" [alt]="shopState.favorites[1]?.name">
+        <p class="product-category">{{ shopState.favorites[1]?.category }}</p>
+        <h3>{{ shopState.favorites[1]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[1]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(1)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(1)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[2]">
+        <img [src]="shopState.favorites[2]?.image" [alt]="shopState.favorites[2]?.name">
+        <p class="product-category">{{ shopState.favorites[2]?.category }}</p>
+        <h3>{{ shopState.favorites[2]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[2]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(2)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(2)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[3]">
+        <img [src]="shopState.favorites[3]?.image" [alt]="shopState.favorites[3]?.name">
+        <p class="product-category">{{ shopState.favorites[3]?.category }}</p>
+        <h3>{{ shopState.favorites[3]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[3]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(3)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(3)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[4]">
+        <img [src]="shopState.favorites[4]?.image" [alt]="shopState.favorites[4]?.name">
+        <p class="product-category">{{ shopState.favorites[4]?.category }}</p>
+        <h3>{{ shopState.favorites[4]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[4]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(4)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(4)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[5]">
+        <img [src]="shopState.favorites[5]?.image" [alt]="shopState.favorites[5]?.name">
+        <p class="product-category">{{ shopState.favorites[5]?.category }}</p>
+        <h3>{{ shopState.favorites[5]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[5]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(5)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(5)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[6]">
+        <img [src]="shopState.favorites[6]?.image" [alt]="shopState.favorites[6]?.name">
+        <p class="product-category">{{ shopState.favorites[6]?.category }}</p>
+        <h3>{{ shopState.favorites[6]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[6]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(6)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(6)">Odstrani iz priljubljenih</button>
+      </article>
+
+      <article class="favorite-card" [hidden]="!shopState.favorites[7]">
+        <img [src]="shopState.favorites[7]?.image" [alt]="shopState.favorites[7]?.name">
+        <p class="product-category">{{ shopState.favorites[7]?.category }}</p>
+        <h3>{{ shopState.favorites[7]?.name }}</h3>
+        <p class="product-price">{{ shopState.favorites[7]?.price }} €</p>
+        <button type="button" (click)="addToCartAt(7)">Dodaj v košarico</button>
+        <button type="button" (click)="removeFavoriteAt(7)">Odstrani iz priljubljenih</button>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -41,8 +105,6 @@
   <div class="container">
     <p class="eyebrow">LUMÉ LIVING</p>
     <h2>Najdite kose, ki<br><i>vas navdihujejo.</i></h2>
-    <a routerLink="/shop" class="button button-outline">
-      ODKRIJTE KOLEKCIJO
-    </a>
+    <a routerLink="/shop" class="button button-outline">ODKRIJTE KOLEKCIJO</a>
   </div>
 </section>

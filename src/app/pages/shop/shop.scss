@@ -312,3 +312,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+.add-cart-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  background: #332923;
+  color: #fff;
+  cursor: pointer;
+  transition: background .3s;
+}
+.add-cart-button:hover { background: #a47a65; }
+.favorite-button.active { color: #a47a65; }
+[hidden] { display: none !important; }

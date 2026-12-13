@@ -8,16 +8,13 @@
 
 <section class="shop-section">
   <div class="container">
-
     <div class="shop-top">
       <div>
         <h2>Vsi izdelki</h2>
         <p>{{ filteredProducts.length }} izdelkov</p>
       </div>
-
       <div class="sort-box">
         <label for="sort">Razvrsti po:</label>
-
         <select id="sort" [value]="sortBy" (change)="setSort($event)">
           <option value="recommended">Priporočeno</option>
           <option value="priceAsc">Cena: od najnižje</option>
@@ -28,9 +25,7 @@
     </div>
 
     <div class="shop-layout">
-
       <aside class="filters">
-
         <div class="filter-heading">
           <h3>Filtri</h3>
           <button type="button" (click)="resetFilters()">Ponastavi</button>
@@ -38,235 +33,216 @@
 
         <div class="filter-group">
           <h4>Kategorija</h4>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Kavči', 'category')"
-              (change)="toggleCategory('Kavči', $event)">
-            Kavči
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Mize', 'category')" (change)="toggleCategory('Mize', $event)">
-            Mize
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Stoli', 'category')"
-              (change)="toggleCategory('Stoli', $event)">
-            Stoli
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Omarice', 'category')"
-              (change)="toggleCategory('Omarice', $event)">
-            Omarice
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Razsvetljava', 'category')"
-              (change)="toggleCategory('Razsvetljava', $event)">
-            Razsvetljava
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Dodatki', 'category')"
-              (change)="toggleCategory('Dodatki', $event)">
-            Dodatki
-          </label>
+          <label><input type="checkbox" [checked]="isSelected('Kavči', 'category')" (change)="toggleCategory('Kavči', $event)"> Kavči</label>
+          <label><input type="checkbox" [checked]="isSelected('Mize', 'category')" (change)="toggleCategory('Mize', $event)"> Mize</label>
+          <label><input type="checkbox" [checked]="isSelected('Stoli', 'category')" (change)="toggleCategory('Stoli', $event)"> Stoli</label>
+          <label><input type="checkbox" [checked]="isSelected('Omarice', 'category')" (change)="toggleCategory('Omarice', $event)"> Omarice</label>
+          <label><input type="checkbox" [checked]="isSelected('Razsvetljava', 'category')" (change)="toggleCategory('Razsvetljava', $event)"> Razsvetljava</label>
+          <label><input type="checkbox" [checked]="isSelected('Dodatki', 'category')" (change)="toggleCategory('Dodatki', $event)"> Dodatki</label>
         </div>
 
         <div class="filter-group">
           <h4>Cena</h4>
-
-          <label>
-            <input type="radio" name="price" value="all" [checked]="selectedPrice === 'all'"
-              (change)="setPrice($event)">
-            Vse cene
-          </label>
-
-          <label>
-            <input type="radio" name="price" value="under100" [checked]="selectedPrice === 'under100'"
-              (change)="setPrice($event)">
-            Do 100 €
-          </label>
-
-          <label>
-            <input type="radio" name="price" value="100-300" [checked]="selectedPrice === '100-300'"
-              (change)="setPrice($event)">
-            100 € – 300 €
-          </label>
-
-          <label>
-            <input type="radio" name="price" value="300-600" [checked]="selectedPrice === '300-600'"
-              (change)="setPrice($event)">
-            300 € – 600 €
-          </label>
-
-          <label>
-            <input type="radio" name="price" value="over600" [checked]="selectedPrice === 'over600'"
-              (change)="setPrice($event)">
-            Nad 600 €
-          </label>
+          <label><input type="radio" name="price" value="all" [checked]="selectedPrice === 'all'" (change)="setPrice($event)"> Vse cene</label>
+          <label><input type="radio" name="price" value="under100" [checked]="selectedPrice === 'under100'" (change)="setPrice($event)"> Do 100 €</label>
+          <label><input type="radio" name="price" value="100-300" [checked]="selectedPrice === '100-300'" (change)="setPrice($event)"> 100 € – 300 €</label>
+          <label><input type="radio" name="price" value="300-600" [checked]="selectedPrice === '300-600'" (change)="setPrice($event)"> 300 € – 600 €</label>
+          <label><input type="radio" name="price" value="over600" [checked]="selectedPrice === 'over600'" (change)="setPrice($event)"> Nad 600 €</label>
         </div>
 
         <div class="filter-group">
           <h4>Barva</h4>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Bež', 'color')" (change)="toggleColor('Bež', $event)">
-            Bež
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Rjava', 'color')" (change)="toggleColor('Rjava', $event)">
-            Rjava
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Črna', 'color')" (change)="toggleColor('Črna', $event)">
-            Črna
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Bela', 'color')" (change)="toggleColor('Bela', $event)">
-            Bela
-          </label>
+          <label><input type="checkbox" [checked]="isSelected('Bež', 'color')" (change)="toggleColor('Bež', $event)"> Bež</label>
+          <label><input type="checkbox" [checked]="isSelected('Rjava', 'color')" (change)="toggleColor('Rjava', $event)"> Rjava</label>
+          <label><input type="checkbox" [checked]="isSelected('Črna', 'color')" (change)="toggleColor('Črna', $event)"> Črna</label>
+          <label><input type="checkbox" [checked]="isSelected('Bela', 'color')" (change)="toggleColor('Bela', $event)"> Bela</label>
         </div>
 
         <div class="filter-group">
           <h4>Material</h4>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Bombaž', 'material')"
-              (change)="toggleMaterial('Bombaž', $event)">
-            Bombaž
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Naravni les', 'material')"
-              (change)="toggleMaterial('Naravni les', $event)">
-            Naravni les
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Kovina', 'material')"
-              (change)="toggleMaterial('Kovina', $event)">
-            Kovina
-          </label>
-
-          <label>
-            <input type="checkbox" [checked]="isSelected('Keramika', 'material')"
-              (change)="toggleMaterial('Keramika', $event)">
-            Keramika
-          </label>
+          <label><input type="checkbox" [checked]="isSelected('Bombaž', 'material')" (change)="toggleMaterial('Bombaž', $event)"> Bombaž</label>
+          <label><input type="checkbox" [checked]="isSelected('Naravni les', 'material')" (change)="toggleMaterial('Naravni les', $event)"> Naravni les</label>
+          <label><input type="checkbox" [checked]="isSelected('Kovina', 'material')" (change)="toggleMaterial('Kovina', $event)"> Kovina</label>
+          <label><input type="checkbox" [checked]="isSelected('Keramika', 'material')" (change)="toggleMaterial('Keramika', $event)"> Keramika</label>
         </div>
-
       </aside>
 
       <div class="shop-product-grid">
+
         <article class="shop-product-card" [hidden]="!isVisible(1)" [style.order]="getOrder(1)">
           <div class="product-image">
             <img [src]="products[0].image" [alt]="products[0].name">
             <span class="new-label" [hidden]="!products[0].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[0])"
+              [class.active]="shopState.isFavorite(products[0].id)"
+              [attr.aria-label]="shopState.isFavorite(products[0].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[0].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[0].category }}</p>
             <h3>{{ products[0].name }}</h3>
             <p class="product-price">{{ products[0].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[0])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(2)" [style.order]="getOrder(2)">
           <div class="product-image">
             <img [src]="products[1].image" [alt]="products[1].name">
             <span class="new-label" [hidden]="!products[1].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[1])"
+              [class.active]="shopState.isFavorite(products[1].id)"
+              [attr.aria-label]="shopState.isFavorite(products[1].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[1].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[1].category }}</p>
             <h3>{{ products[1].name }}</h3>
             <p class="product-price">{{ products[1].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[1])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(3)" [style.order]="getOrder(3)">
           <div class="product-image">
             <img [src]="products[2].image" [alt]="products[2].name">
             <span class="new-label" [hidden]="!products[2].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[2])"
+              [class.active]="shopState.isFavorite(products[2].id)"
+              [attr.aria-label]="shopState.isFavorite(products[2].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[2].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[2].category }}</p>
             <h3>{{ products[2].name }}</h3>
             <p class="product-price">{{ products[2].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[2])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(4)" [style.order]="getOrder(4)">
           <div class="product-image">
             <img [src]="products[3].image" [alt]="products[3].name">
             <span class="new-label" [hidden]="!products[3].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[3])"
+              [class.active]="shopState.isFavorite(products[3].id)"
+              [attr.aria-label]="shopState.isFavorite(products[3].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[3].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[3].category }}</p>
             <h3>{{ products[3].name }}</h3>
             <p class="product-price">{{ products[3].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[3])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(5)" [style.order]="getOrder(5)">
           <div class="product-image">
             <img [src]="products[4].image" [alt]="products[4].name">
             <span class="new-label" [hidden]="!products[4].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[4])"
+              [class.active]="shopState.isFavorite(products[4].id)"
+              [attr.aria-label]="shopState.isFavorite(products[4].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[4].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[4].category }}</p>
             <h3>{{ products[4].name }}</h3>
             <p class="product-price">{{ products[4].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[4])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(6)" [style.order]="getOrder(6)">
           <div class="product-image">
             <img [src]="products[5].image" [alt]="products[5].name">
             <span class="new-label" [hidden]="!products[5].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[5])"
+              [class.active]="shopState.isFavorite(products[5].id)"
+              [attr.aria-label]="shopState.isFavorite(products[5].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[5].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[5].category }}</p>
             <h3>{{ products[5].name }}</h3>
             <p class="product-price">{{ products[5].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[5])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(7)" [style.order]="getOrder(7)">
           <div class="product-image">
             <img [src]="products[6].image" [alt]="products[6].name">
             <span class="new-label" [hidden]="!products[6].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[6])"
+              [class.active]="shopState.isFavorite(products[6].id)"
+              [attr.aria-label]="shopState.isFavorite(products[6].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[6].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[6].category }}</p>
             <h3>{{ products[6].name }}</h3>
             <p class="product-price">{{ products[6].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[6])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <article class="shop-product-card" [hidden]="!isVisible(8)" [style.order]="getOrder(8)">
           <div class="product-image">
             <img [src]="products[7].image" [alt]="products[7].name">
             <span class="new-label" [hidden]="!products[7].isNew">NOVO</span>
-            <button class="favorite-button" type="button" aria-label="Dodaj med priljubljene">♡</button>
+            <button class="favorite-button" type="button"
+              (click)="addToFavorites(products[7])"
+              [class.active]="shopState.isFavorite(products[7].id)"
+              [attr.aria-label]="shopState.isFavorite(products[7].id) ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'">
+              {{ shopState.isFavorite(products[7].id) ? '♥' : '♡' }}
+            </button>
           </div>
           <div class="product-info">
             <p class="product-category">{{ products[7].category }}</p>
             <h3>{{ products[7].name }}</h3>
             <p class="product-price">{{ products[7].price }} €</p>
+            <button class="add-cart-button" type="button" (click)="addToCart(products[7])">
+              Dodaj v košarico
+            </button>
           </div>
         </article>
+
         <div class="empty-products" [hidden]="filteredProducts.length !== 0">
           <h3>Ni najdenih izdelkov</h3>
           <p>Poskusi spremeniti filtre ali jih ponastavi.</p>
           <button type="button" (click)="resetFilters()">Ponastavi filtre</button>
         </div>
       </div>
-
     </div>
   </div>
 </section>

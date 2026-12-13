@@ -1,10 +1,11 @@
 <article class="product-card">
   <div class="product-image">
     <span class="product-tag">PRILJUBLJENO</span>
-    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="Bež kavč Liora">
+    <img [src]="product.image" [alt]="product.name">
     <button type="button" aria-label="Dodaj med priljubljene">♡</button>
   </div>
-  <p class="product-category">DNEVNA SOBA</p>
-  <h3>Kavč Liora</h3>
-  <p class="product-price">1.290,00 €</p>
+
+  <p class="product-category">{{ product.category }}</p>
+  <h3>{{ product.name }}</h3>
+  <p class="product-price">{{ product.price }} €</p>
 </article>

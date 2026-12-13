@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -7,4 +7,11 @@ import { RouterLink } from '@angular/router';
   templateUrl: './category-card.html',
   styleUrl: './category-card.scss',
 })
-export class CategoryCard {}
+export class CategoryCard {
+  @Input({ required: true }) category!: {
+    name: string;
+    description: string;
+    image: string;
+    alt: string;
+  };
+}

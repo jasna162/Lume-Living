@@ -79,15 +79,28 @@
         <form (submit)="$event.preventDefault(); addProduct()">
 
           <label for="product-name">Ime izdelka</label>
-          <input id="product-name" type="text" placeholder="Npr. Kavč Liora" [(value)]="productName"
-            (input)="productName = $any($event.target).value" required>
+          <input
+            id="product-name"
+            type="text"
+            placeholder="Npr. Kavč Liora"
+            [(value)]="productName"
+            (input)="productName = $any($event.target).value"
+            required>
 
           <label for="product-price">Cena (€)</label>
-          <input id="product-price" type="number" placeholder="Npr. 1290" [(value)]="productPrice"
-            (input)="productPrice = $any($event.target).value" required>
+          <input
+            id="product-price"
+            type="number"
+            placeholder="Npr. 1290"
+            [(value)]="productPrice"
+            (input)="productPrice = $any($event.target).value"
+            required>
 
           <label for="product-category">Kategorija</label>
-          <select id="product-category" (change)="productCategory = $any($event.target).value" required>
+          <select
+            id="product-category"
+            (change)="productCategory = $any($event.target).value"
+            required>
             <option value="">Izberi kategorijo</option>
             <option value="Kavči">Kavči</option>
             <option value="Mize">Mize</option>

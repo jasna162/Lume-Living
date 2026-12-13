@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ShopStateService } from '../../services/shop-state.service';
 
 @Component({
   selector: 'app-favorites',
@@ -8,9 +9,15 @@ import { RouterLink } from '@angular/router';
   styleUrl: './favorites.scss',
 })
 export class Favorites {
-  favorites: string[] = [];
+  constructor(public shopState: ShopStateService) {}
 
-  removeFavorite(name: string): void {
-    this.favorites = this.favorites.filter(item => item !== name);
+  removeFavoriteAt(index: number): void {
+    const product = this.shopState.favorites[index];
+    if (product) this.shopState.removeFromFavorites(product.id);
+  }
+
+  addToCartAt(index: number): void {
+    const product = this.shopState.favorites[index];
+    if (product) this.shopState.addToCart(product);
   }
 }

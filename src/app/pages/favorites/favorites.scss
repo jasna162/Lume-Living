@@ -1,4 +1,3 @@
-
 .favorites-hero {
   background: #f3eee8;
   text-align: center;
@@ -146,3 +145,37 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.favorite-card {
+  background: #f5f1ec;
+  padding: 18px;
+}
+.favorite-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.favorite-card h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #332923;
+}
+.favorite-card p { color: #81766f; }
+.favorite-card button {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin-top: 10px;
+  border: 1px solid #332923;
+  background: transparent;
+  color: #332923;
+  cursor: pointer;
+}
+.favorite-card button:first-of-type {
+  background: #332923;
+  color: #fff;
+}
+.favorite-card button:hover { background: #a47a65; color: #fff; }
+[hidden] { display: none !important; }

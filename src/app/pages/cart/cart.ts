@@ -1,15 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import {
-  faHeart,
-  faTrashCan,
-  faArrowLeft,
-  faArrowRight,
-  faBoxOpen,
-  faPlus,
-  faMinus
-} from '@fortawesome/free-solid-svg-icons';
+import { faTrashCan, faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
+import { ShopStateService } from '../../services/shop-state.service';
 
 @Component({
   selector: 'app-cart',
@@ -18,27 +11,18 @@ import {
   styleUrl: './cart.scss',
 })
 export class Cart {
-  faHeart = faHeart;
   faTrashCan = faTrashCan;
-  faArrowLeft = faArrowLeft;
-  faArrowRight = faArrowRight;
-  faBoxOpen = faBoxOpen;
   faPlus = faPlus;
   faMinus = faMinus;
-  showLiora = true;
-  showNola = true;
 
-  quantityLiora = 1;
-  quantityNola = 1;
+  constructor(public shopState: ShopStateService) {}
 
   get cartCount(): number {
-    return (this.showLiora ? this.quantityLiora : 0) +
-      (this.showNola ? this.quantityNola : 0);
+    return this.shopState.cartCount;
   }
 
   get subtotal(): number {
-    return (this.showLiora ? 1290 * this.quantityLiora : 0) +
-      (this.showNola ? 349 * this.quantityNola : 0);
+    return this.shopState.subtotal;
   }
 
   get shipping(): number {
@@ -49,11 +33,13 @@ export class Cart {
     return this.subtotal + this.shipping;
   }
 
-  removeLiora(): void {
-    this.showLiora = false;
+  changeQuantityAt(index: number, amount: number): void {
+    const item = this.shopState.cart[index];
+    if (item) this.shopState.changeQuantity(item.product.id, amount);
   }
 
-  removeNola(): void {
-    this.showNola = false;
+  removeProductAt(index: number): void {
+    const item = this.shopState.cart[index];
+    if (item) this.shopState.removeFromCart(item.product.id);
   }
 }
