@@ -1,0 +1,41 @@
+<div class="top-bar">
+  <span>Brezplačna dostava nad 800 €</span>
+  <span class="top-center">Premišljeno oblikovano. Ustvarjeno za življenje.</span>
+  <a routerLink="/contact">Potrebujete pomoč?</a>
+</div>
+
+<header class="main-header">
+
+  <a routerLink="/" class="logo">
+    LUMÉ <span>living</span>
+  </a>
+
+  <nav class="main-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Domov</a>
+
+    <a routerLink="/shop" routerLinkActive="active">Trgovina</a>
+
+    <a routerLink="/about" routerLinkActive="active">Naša zgodba</a>
+
+    <a routerLink="/consultation" routerLinkActive="active">Svetovanje</a>
+  </nav>
+
+  <div class="header-icons">
+    <a routerLink="/shop" aria-label="Iskanje">
+      <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+    </a>
+
+    <a routerLink="/favorites" aria-label="Priljubljeni">
+      <fa-icon [icon]="faHeart"></fa-icon>
+    </a>
+
+    <a routerLink="/login" aria-label="Moj račun">
+      <fa-icon [icon]="faUser"></fa-icon>
+    </a>
+
+    <a routerLink="/cart" aria-label="Košarica">
+      <fa-icon [icon]="faBagShopping"></fa-icon>
+    </a>
+  </div>
+
+</header>

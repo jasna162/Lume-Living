@@ -1,0 +1,117 @@
+<section class="cart-hero">
+    <div class="container">
+        <span class="eyebrow">VAŠ IZBOR</span>
+        <h1>Vaša <i>košarica.</i></h1>
+        <p>Še korak bližje domu, ki ga imate radi.</p>
+    </div>
+</section>
+
+<section class="cart-section">
+    <div class="container">
+
+        <div class="cart-heading">
+            <h2>Košarica</h2>
+            <span>{{ cartCount }} izdelkov</span>
+        </div>
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+
+                <article class="cart-item" [hidden]="!showLiora">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Kavč Liora">
+
+                    <div class="item-info">
+                        <span class="eyebrow">KAVČI</span>
+                        <h3>Kavč Liora</h3>
+                        <p>Bež · Bombaž</p>
+                        <span class="item-price">1.290 €</span>
+
+                        <div class="quantity">
+                            <button type="button" (click)="quantityLiora = quantityLiora > 1 ? quantityLiora - 1 : 1">
+                                −
+                            </button>
+                            <span>{{ quantityLiora }}</span>
+                            <button type="button" (click)="quantityLiora = quantityLiora + 1">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="remove-button" type="button" (click)="removeLiora()">
+  <fa-icon [icon]="faTrashCan"></fa-icon>
+  Odstrani
+</button>
+                </article>
+
+                <article class="cart-item" [hidden]="!showNola">
+                    <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?w=500"
+                        alt="Klubska mizica Nola">
+
+                    <div class="item-info">
+                        <span class="eyebrow">MIZE</span>
+                        <h3>Klubska mizica Nola</h3>
+                        <p>Rjava · Naravni les</p>
+                        <span class="item-price">349 €</span>
+
+                        <div class="quantity">
+                            <button type="button" (click)="quantityNola = quantityNola > 1 ? quantityNola - 1 : 1">
+                                −
+                            </button>
+                            <span>{{ quantityNola }}</span>
+                            <button type="button" (click)="quantityNola = quantityNola + 1">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="remove-button" type="button" (click)="removeLiora()">
+                        <fa-icon [icon]="faTrashCan"></fa-icon>
+                        Odstrani
+                    </button>
+                </article>
+
+                <div class="empty-cart" [hidden]="cartCount !== 0">
+                    <span class="empty-icon">♡</span>
+                    <h3>Vaša košarica je prazna.</h3>
+                    <p>Odkrijte izdelke, ki bodo vaš dom spremenili v nekaj posebnega.</p>
+                    <a routerLink="/shop" class="button button-dark">NAKUPUJTE ZDAJ</a>
+                </div>
+
+                <a routerLink="/shop" class="continue-shopping">
+                    ← Nadaljuj z nakupovanjem
+                </a>
+            </div>
+
+            <aside class="cart-summary" [hidden]="cartCount === 0">
+                <h2>Povzetek naročila</h2>
+
+                <div class="summary-row">
+                    <span>Izdelki ({{ cartCount }})</span>
+                    <span>{{ subtotal }} €</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Dostava</span>
+                    <span>{{ shipping === 0 ? 'Brezplačno' : shipping + ' €' }}</span>
+                </div>
+
+                <div class="free-delivery">
+                    Brezplačna dostava pri nakupu nad 800 €.
+                </div>
+
+                <div class="summary-total">
+                    <span>Skupaj</span>
+                    <strong>{{ total }} €</strong>
+                </div>
+
+                <button class="checkout-button" type="button">
+                    NADALJUJ NA BLAGAJNO →
+                </button>
+
+                <p class="secure-text">Varno in enostavno nakupovanje</p>
+            </aside>
+
+        </div>
+    </div>
+</section>

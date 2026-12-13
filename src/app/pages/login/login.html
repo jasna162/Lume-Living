@@ -1,0 +1,85 @@
+<section class="login-section">
+  <div class="login-container">
+
+    <div class="login-image">
+      <div class="image-content">
+        <span class="eyebrow">LUMÉ LIVING</span>
+        <h1>Ustvarite prostor,<br>ki pripoveduje <i>vašo zgodbo.</i></h1>
+        <p>Dobrodošli v svetu premišljenega oblikovanja.</p>
+      </div>
+    </div>
+
+    <mat-card class="login-form-container" appearance="outlined">
+
+      <span class="eyebrow">MOJ RAČUN</span>
+
+      <h2 [hidden]="isRegister">Dobrodošli nazaj.</h2>
+      <h2 [hidden]="!isRegister">Ustvarite račun.</h2>
+
+      <p class="form-description" [hidden]="isRegister">
+        Prijavite se v svoj račun in odkrijte svoje priljubljene izdelke.
+      </p>
+
+      <p class="form-description" [hidden]="!isRegister">
+        Ustvarite račun in si zagotovite boljšo nakupovalno izkušnjo.
+      </p>
+
+      <form (submit)="$event.preventDefault(); submitForm()">
+
+        <div class="form-group" [hidden]="!isRegister">
+          <label for="name">Ime in priimek</label>
+          <input id="name" type="text" placeholder="Vaše ime in priimek">
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-poštni naslov</label>
+          <mat-form-field appearance="outline" class="material-field"><input matInput id="email" type="email" placeholder="vas@email.com" required></mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Geslo</label>
+          <mat-form-field appearance="outline" class="material-field"><input matInput id="password" type="password" placeholder="Vnesite geslo" required></mat-form-field>
+        </div>
+
+        <div class="form-group" [hidden]="!isRegister">
+          <label for="confirm-password">Ponovite geslo</label>
+          <input
+            id="confirm-password"
+            type="password"
+            placeholder="Ponovite geslo">
+        </div>
+
+        <div class="form-options" [hidden]="isRegister">
+          <label class="remember">
+            <input type="checkbox">
+            Zapomni si me
+          </label>
+          <a href="#">Pozabljeno geslo?</a>
+        </div>
+
+        <button mat-raised-button type="submit" class="login-button">
+          <span [hidden]="isRegister">PRIJAVA</span>
+          <span [hidden]="!isRegister">USTVARI RAČUN</span>
+        </button>
+
+        <p class="success-message" [hidden]="!submitted">
+          Obrazec je bil uspešno oddan.
+        </p>
+
+      </form>
+
+      <div class="switch-form">
+        <span [hidden]="isRegister">Še nimate računa?</span>
+        <span [hidden]="!isRegister">Že imate račun?</span>
+
+        <button type="button" (click)="switchForm()">
+          <span [hidden]="isRegister">Registrirajte se</span>
+          <span [hidden]="!isRegister">Prijavite se</span>
+        </button>
+      </div>
+
+      <a routerLink="/" class="back-home">← Nazaj na domačo stran</a>
+
+    </mat-card>
+  </div>
+</section>

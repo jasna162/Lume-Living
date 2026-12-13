@@ -1,0 +1,226 @@
+.consultation-hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+        linear-gradient(90deg, rgba(35, 27, 22, .72), rgba(35, 27, 22, .08)),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800') center/cover no-repeat;
+    color: white;
+}
+
+.consultation-hero-content {
+    max-width: 650px;
+
+    .eyebrow {
+        color: #e4cbb5;
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 6vw, 70px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 25px 0;
+
+        i {
+            color: #e4cbb5;
+        }
+    }
+
+    >p:not(.eyebrow) {
+        max-width: 480px;
+        line-height: 1.8;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+}
+
+.consultation-intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.consultation-intro-image {
+    height: 520px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.consultation-intro-text {
+    .section-title {
+        margin: 20px 0;
+    }
+
+    >p:not(.eyebrow) {
+        color: #81766f;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 18px;
+    }
+
+    .button {
+        margin-top: 15px;
+    }
+}
+
+.consultation-steps {
+    background: #f5f1ec;
+}
+
+.steps-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+
+    .section-title {
+        margin-top: 18px;
+    }
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    background: #fffdfa;
+    padding: 35px;
+
+    span {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        color: #a47a65;
+    }
+
+    h3 {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: 400;
+        color: #332923;
+        margin: 25px 0 15px;
+    }
+
+    p {
+        color: #81766f;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+}
+
+.consultation-form-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.form-intro {
+    .section-title {
+        margin: 20px 0;
+    }
+
+    >p:last-child {
+        color: #81766f;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+}
+
+.consultation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 35px;
+    background: #f5f1ec;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    label {
+        color: #51443e;
+        font-size: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ded6ce;
+        background: #fffdfa;
+        color: #51443e;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        outline: none;
+
+        &:focus {
+            border-color: #a47a65;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
+}
+
+.consultation-form .button {
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.form-success {
+    color: #55734d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+
+    .consultation-intro-grid,
+    .consultation-form-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .consultation-intro-image {
+        height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+    .consultation-hero {
+        min-height: 450px;
+        padding: 60px 6%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .consultation-form {
+        padding: 22px;
+    }
+}

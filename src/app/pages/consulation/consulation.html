@@ -1,0 +1,146 @@
+
+<section class="consultation-hero">
+  <div class="consultation-hero-content">
+    <p class="eyebrow">OSEBNO SVETOVANJE</p>
+    <h1>Skupaj ustvarimo<br><i>vaš sanjski dom.</i></h1>
+    <p>
+      Vsak dom ima svojo zgodbo. Pomagamo vam ustvariti
+      prostor, ki odraža vaš slog in način življenja.
+    </p>
+    <a href="#consultation-form" class="button button-dark">
+      REZERVIRAJ SVETOVANJE
+    </a>
+  </div>
+</section>
+
+<section class="consultation-intro section">
+  <div class="container consultation-intro-grid">
+    <div class="consultation-intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200"
+        alt="Udobno in elegantno opremljena dnevna soba">
+    </div>
+
+    <div class="consultation-intro-text">
+      <p class="eyebrow">VAŠ PROSTOR, VAŠA ZGODBA</p>
+      <h2 class="section-title">
+        Lepota je v <i>podrobnostih.</i>
+      </h2>
+      <p>
+        Ne veste, kako kombinirati barve, materiale in pohištvo?
+        Z veseljem vam pomagamo najti pravo ravnovesje.
+      </p>
+      <p>
+        Skupaj bomo poiskali rešitve, ki bodo ustrezale
+        vašim željam, prostoru in vsakodnevnim potrebam.
+      </p>
+      <a routerLink="/shop" class="button button-outline">
+        OGLEJTE SI KOLEKCIJO
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="consultation-steps section">
+  <div class="container">
+    <div class="steps-heading">
+      <p class="eyebrow">KAKO POTEKA</p>
+      <h2 class="section-title">Preprosto, osebno in <i>premišljeno.</i></h2>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card">
+        <span>01</span>
+        <h3>Spoznamo vaše želje</h3>
+        <p>
+          Poveste nam, kakšen prostor si želite,
+          kaj vam je všeč in kaj potrebujete.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span>02</span>
+        <h3>Pripravimo predloge</h3>
+        <p>
+          Predlagamo pohištvo, barve in kombinacije,
+          ki se lepo povežejo v celoto.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <span>03</span>
+        <h3>Ustvarimo vaš dom</h3>
+        <p>
+          Izbrane kose povežemo v prostor,
+          v katerem se boste počutili odlično.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="consultation-form-section section" id="consultation-form">
+  <div class="container consultation-form-grid">
+    <div class="form-intro">
+      <p class="eyebrow">ZAČNIMO SKUPAJ</p>
+      <h2 class="section-title">
+        Povejte nam nekaj o <i>svojem prostoru.</i>
+      </h2>
+      <p>
+        Izpolnite obrazec in nam zaupajte svoje želje.
+        Veselimo se vaše ideje!
+      </p>
+    </div>
+
+    <form class="consultation-form" (submit)="submitForm(); $event.preventDefault()">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Ime in priimek</label>
+          <input id="name" type="text" placeholder="Vaše ime" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">E-pošta</label>
+          <input id="email" type="email" placeholder="vas@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="room">Kateri prostor opremljate?</label>
+        <select id="room" required>
+          <option value="">Izberite prostor</option>
+          <option>Dnevna soba</option>
+          <option>Spalnica</option>
+          <option>Jedilnica</option>
+          <option>Celotno stanovanje</option>
+          <option>Drugo</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="budget">Predviden proračun</label>
+        <select id="budget">
+          <option value="">Izberite proračun</option>
+          <option>Do 500 €</option>
+          <option>500 € – 1.500 €</option>
+          <option>1.500 € – 3.000 €</option>
+          <option>Več kot 3.000 €</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="message">Vaše želje in ideje</label>
+        <textarea id="message" rows="5"
+          placeholder="Opišite nam svoj prostor in želje..."></textarea>
+      </div>
+
+      <button type="submit" class="button button-dark">
+        POŠLJI POVPRAŠEVANJE
+      </button>
+        <p class="form-success" [hidden]="!submitted">
+          Hvala za vaše povpraševanje!
+          Obrazec je trenutno samo demonstracijski.
+        </p>
+    </form>
+  </div>
+</section>

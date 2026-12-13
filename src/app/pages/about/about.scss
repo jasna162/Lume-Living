@@ -1,0 +1,246 @@
+.about-hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        linear-gradient(rgba(35, 27, 22, 0.35), rgba(35, 27, 22, 0.35)),
+        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800') center/cover no-repeat;
+    color: white;
+}
+
+.about-hero-content {
+    max-width: 750px;
+
+    .eyebrow {
+        color: #e4cbb5;
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 6vw, 72px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 25px 0;
+
+        i {
+            color: #e4cbb5;
+        }
+    }
+
+    >p:last-child {
+        max-width: 500px;
+        margin: 0 auto;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+}
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-intro-image {
+    height: 580px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.about-intro-text {
+    .section-title {
+        margin: 20px 0 25px;
+    }
+
+    >p:not(.eyebrow) {
+        color: #81766f;
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 18px;
+    }
+
+    .button {
+        margin-top: 15px;
+    }
+}
+
+.about-quote {
+    background: #332923;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+
+    .eyebrow {
+        color: #c5a68e;
+        letter-spacing: 3px;
+    }
+
+    h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(45px, 6vw, 72px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 25px 0;
+
+        i {
+            color: #c5a68e;
+        }
+    }
+
+    p:last-child {
+        max-width: 550px;
+        margin: 0 auto;
+        color: #d3c7bd;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
+.values-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+
+    .section-title {
+        margin-top: 18px;
+    }
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.value-card {
+    padding: 35px 30px;
+    background: #f5f1ec;
+
+    span {
+        color: #a47a65;
+        font-family: Georgia, serif;
+        font-size: 25px;
+    }
+
+    h3 {
+        color: #332923;
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 23px;
+        margin: 25px 0 15px;
+    }
+
+    p {
+        color: #81766f;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+}
+
+.about-image-section {
+    position: relative;
+    min-height: 570px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.about-image {
+    position: absolute;
+    inset: 0;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg,
+                rgba(30, 24, 20, 0.65),
+                rgba(30, 24, 20, 0.05));
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.about-image-text {
+    position: relative;
+    z-index: 1;
+    width: 86%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: white;
+
+    .eyebrow {
+        color: #e4cbb5;
+        letter-spacing: 3px;
+    }
+
+    h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(45px, 6vw, 70px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 20px 0 30px;
+
+        i {
+            color: #e4cbb5;
+        }
+    }
+
+    .button-outline {
+        border-color: white;
+        color: white;
+
+        &:hover {
+            background: white;
+            color: #332923;
+        }
+    }
+}
+
+@media (max-width: 850px) {
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-intro-image {
+        height: 400px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-hero {
+        min-height: 430px;
+    }
+
+    .about-intro-image {
+        height: 320px;
+    }
+
+    .about-quote {
+        padding: 75px 20px;
+    }
+
+    .about-image-section {
+        min-height: 450px;
+    }
+}

@@ -1,0 +1,128 @@
+
+<section class="contact-hero">
+  <div class="contact-hero-content">
+    <p class="eyebrow">KONTAKT</p>
+    <h1>Vedno smo tukaj<br><i>za vas.</i></h1>
+    <p>
+      Imate vprašanje, idejo ali potrebujete pomoč pri izbiri?
+      Z veseljem vam pomagamo.
+    </p>
+  </div>
+</section>
+
+<section class="contact-section section">
+  <div class="container contact-layout">
+
+    <div class="contact-info">
+      <p class="eyebrow">STOPITE V STIK</p>
+      <h2 class="section-title">
+        Pogovorimo se o <i>vašem domu.</i>
+      </h2>
+      <p class="contact-description">
+        Pišite nam ali nas pokličite. Z veseljem bomo odgovorili
+        na vaša vprašanja in vam pomagali najti pravo rešitev.
+      </p>
+
+      <div class="contact-detail">
+        <span class="contact-icon">✉</span>
+        <div>
+          <h3>E-pošta</h3>
+          <a href="mailto:info@lumeliving.si">info@lumeliving.si</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="contact-icon">☎</span>
+        <div>
+          <h3>Telefon</h3>
+          <a href="tel:+38640123456">+386 40 123 456</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="contact-icon">⌖</span>
+        <div>
+          <h3>Naslov</h3>
+          <p>Slovenija</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="contact-icon">◷</span>
+        <div>
+          <h3>Delovni čas</h3>
+          <p>Ponedeljek – petek: 9.00–17.00</p>
+        </div>
+      </div>
+
+      <div class="contact-socials">
+        <p>Spremljajte nas</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper">
+      <h2>Pošljite nam sporočilo</h2>
+      <p>Izpolnite spodnji obrazec in odgovorili vam bomo v najkrajšem možnem času.</p>
+
+      <form class="contact-form"
+        (submit)="submitForm(); $event.preventDefault()">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">Ime in priimek</label>
+            <input id="contact-name" type="text"
+              placeholder="Vaše ime" required>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">E-pošta</label>
+            <input id="contact-email" type="email"
+              placeholder="vas@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-subject">Zadeva</label>
+          <select id="contact-subject" required>
+            <option value="">Izberite zadevo</option>
+            <option>Vprašanje o izdelku</option>
+            <option>Naročilo in dostava</option>
+            <option>Vračilo izdelka</option>
+            <option>Svetovanje</option>
+            <option>Drugo</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Sporočilo</label>
+          <textarea id="contact-message" rows="6"
+            placeholder="Kako vam lahko pomagamo?"
+            required></textarea>
+        </div>
+
+        <label class="privacy-check">
+          <input type="checkbox" required>
+          <span>Strinjam se z obdelavo podatkov za namen odgovora na povpraševanje.</span>
+        </label>
+
+        <button type="submit" class="button button-dark">
+          POŠLJI SPOROČILO
+        </button>
+        <p class="contact-success" [hidden]="!submitted">
+            Hvala za vaše sporočilo! Obrazec je trenutno samo demonstracijski.
+          </p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-bottom">
+  <div class="container">
+    <p class="eyebrow">LUMÉ LIVING</p>
+    <h2>Vaš dom. Vaša zgodba.<br><i>Naša inspiracija.</i></h2>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+
+<section class="favorites-hero">
+  <div class="container">
+    <p class="eyebrow">VAŠ IZBOR</p>
+    <h1>Vaši <i>priljubljeni</i></h1>
+    <p>Vsi kosi, ki so vam posebej všeč, na enem mestu.</p>
+  </div>
+</section>
+
+<section class="favorites-section section">
+  <div class="container">
+
+    <div class="favorites-heading">
+      <div>
+        <h2>Shranjeni izdelki</h2>
+        <p>{{ favorites.length }} priljubljenih izdelkov</p>
+      </div>
+
+      <a routerLink="/shop" class="button button-outline">
+        NAZAJ V TRGOVINO
+      </a>
+    </div>
+
+    <div class="favorites-empty" [hidden]="favorites.length !== 0">
+      <div class="empty-heart">♡</div>
+      <h2>Še ničesar niste shranili.</h2>
+      <p>Ko boste v trgovini našli izdelek, ki vam je všeč, ga dodajte med priljubljene.</p>
+      <a routerLink="/shop" class="button button-dark">RAZIŠČI IZDELKE</a>
+    </div>
+    <div class="favorites-grid" [hidden]="favorites.length === 0">
+      <article class="favorite-card">
+        <h3>Priljubljeni izdelki</h3>
+        <p>Ta prikaz je pripravljen za povezavo s seznamom izdelkov.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="favorites-bottom">
+  <div class="container">
+    <p class="eyebrow">LUMÉ LIVING</p>
+    <h2>Najdite kose, ki<br><i>vas navdihujejo.</i></h2>
+    <a routerLink="/shop" class="button button-outline">
+      ODKRIJTE KOLEKCIJO
+    </a>
+  </div>
+</section>

@@ -1,0 +1,406 @@
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  height: calc(100vh - 114px);
+  max-height: 850px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #d9cec3;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(35, 26, 21, .58), rgba(35, 26, 21, .05)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=2000');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding: 0 9%;
+  color: white;
+
+  .eyebrow {
+    color: #ead9cc;
+  }
+
+  h1 {
+    margin: 28px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 82px);
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  p {
+    max-width: 440px;
+    color: #f1eae5;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.button-light {
+  background: #fffdfa;
+  color: #332923;
+
+  &:hover {
+    background: #b69a70;
+    color: white;
+  }
+}
+
+.button-transparent {
+  border-color: white;
+  color: white;
+
+  &:hover {
+    background: white;
+    color: #332923;
+  }
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* PREDNOSTI */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 30px 7%;
+  background: #f8f5f1;
+  border-bottom: 1px solid #eee8e3;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  > span {
+    color: #8b6552;
+    font-size: 28px;
+  }
+
+  h3 {
+    margin: 0 0 5px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    color: #81766f;
+    font-size: 11px;
+  }
+}
+
+/* NASLOVI SEKCIJ */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+
+  a {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #9d7764;
+    color: #332923;
+    font-size: 12px;
+    text-decoration: none;
+  }
+}
+
+/* KATEGORIJE */
+
+.categories {
+  background: #fffdfa;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 250px 250px;
+  gap: 15px;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: #ddd;
+  text-decoration: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, rgba(25, 19, 16, .7));
+    content: '';
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.category-large {
+  grid-row: span 2;
+}
+
+.category-info {
+  position: absolute;
+  z-index: 1;
+  bottom: 25px;
+  left: 25px;
+
+  span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  h3 {
+    margin: 12px 0 5px;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+/* IZDELKI */
+
+.featured {
+  background: #f8f5f1;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.product-card {
+  min-width: 0;
+
+  h3 {
+    margin: 7px 0;
+    color: #332923;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+}
+
+.product-image {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  background: #eee8e3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+
+  button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #fffdfa;
+    color: #332923;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+.product-tag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  background: #fffdfa;
+  color: #8b6552;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.product-category {
+  margin: 16px 0 0;
+  color: #98745f;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.product-price {
+  color: #51443e;
+  font-size: 13px;
+}
+
+/* ZGODBA */
+
+.story-banner {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  background:
+    linear-gradient(90deg, rgba(35, 26, 21, .75), rgba(35, 26, 21, .15)),
+    url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800')
+    center / cover;
+  color: white;
+}
+
+.story-banner-content {
+  max-width: 650px;
+
+  .eyebrow {
+    color: #e4cbb9;
+  }
+
+  h2 {
+    margin: 25px 0 35px;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 4vw, 55px);
+    font-weight: 400;
+    line-height: 1.2;
+
+    i {
+      color: #d8b99f;
+    }
+  }
+}
+
+/* PRILAGODITEV ZASLONU */
+
+@media (max-width: 1000px) {
+  .benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 300px 220px 220px;
+  }
+
+  .category-large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-content {
+    padding: 0 7%;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+  }
+
+  .benefits {
+    gap: 25px 10px;
+    padding: 25px 5%;
+  }
+
+  .benefit {
+    gap: 8px;
+
+    h3 {
+      font-size: 12px;
+    }
+
+    p {
+      font-size: 10px;
+    }
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 250px);
+  }
+
+  .category-large {
+    grid-column: auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 210px;
+  }
+
+  .story-banner {
+    min-height: 400px;
+    padding: 55px 7%;
+  }
+}

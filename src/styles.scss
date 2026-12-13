@@ -1,0 +1,107 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+
+/* BARVNA PALETA */
+:root {
+  --color-white: #fffdfa;
+  --color-beige: #f5f1ec;
+  --color-brown: #332923;
+  --color-dark: #241a16;
+  --color-accent: #a47a65;
+  --color-gold: #b69a70;
+  --color-text: #51443e;
+  --color-muted: #81766f;
+
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+}
+
+/* OSNOVNE NASTAVITVE */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+a {
+  cursor: pointer;
+}
+
+/* SKUPNI RAZMIKI */
+.container {
+  width: 86%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+/* SKUPNI NASLOVI */
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: var(--color-brown);
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.15;
+
+  i {
+    color: var(--color-accent);
+  }
+}
+
+/* SKUPNI GUMBI */
+.button {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.button-dark {
+  background: var(--color-dark);
+  color: white;
+
+  &:hover {
+    background: var(--color-accent);
+  }
+}
+
+.button-outline {
+  border-color: var(--color-brown);
+  color: var(--color-brown);
+
+  &:hover {
+    background: var(--color-brown);
+    color: white;
+  }
+}
+
+/* ODZIVNOST */
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
+
+[hidden] { display: none !important; }

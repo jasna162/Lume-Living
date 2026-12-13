@@ -1,0 +1,243 @@
+<section class="admin-page">
+  <aside class="admin-sidebar">
+    <a routerLink="/" class="admin-logo">LUMÉ <span>living</span></a>
+
+    <p class="sidebar-label">GLAVNI MENI</p>
+
+    <a href="#overview" class="sidebar-link active">▦ Pregled</a>
+    <a href="#products" class="sidebar-link">◇ Izdelki</a>
+    <a href="#orders" class="sidebar-link">▤ Naročila</a>
+    <a href="#customers" class="sidebar-link">♙ Stranke</a>
+
+    <div class="sidebar-bottom">
+      <a routerLink="/" class="sidebar-link">← Nazaj v trgovino</a>
+      <span>Administracija</span>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">LUMÉ LIVING / ADMIN</span>
+        <h1>Pregled trgovine</h1>
+      </div>
+
+      <div class="admin-user">
+        <div class="user-avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <span>Upravitelj trgovine</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="overview" class="admin-content">
+
+      <div class="welcome-row">
+        <div>
+          <h2>Dobrodošli nazaj.</h2>
+          <p>Tukaj lahko spremljate dogajanje v vaši trgovini.</p>
+        </div>
+
+        <button class="add-button" type="button" (click)="toggleAddForm()">
+          + DODAJ IZDELEK
+        </button>
+      </div>
+
+      <div class="statistics">
+
+        <article class="stat-card">
+          <span>SKUPNI PRIHODKI</span>
+          <strong>12.450 €</strong>
+          <small>+ 12 % glede na prejšnji mesec</small>
+        </article>
+
+        <article class="stat-card">
+          <span>NAROČILA</span>
+          <strong>48</strong>
+          <small>+ 8 novih naročil</small>
+        </article>
+
+        <article class="stat-card">
+          <span>IZDELKI</span>
+          <strong>24</strong>
+          <small>Vsi aktivni izdelki</small>
+        </article>
+
+        <article class="stat-card">
+          <span>STRANKE</span>
+          <strong>156</strong>
+          <small>Registrirani uporabniki</small>
+        </article>
+
+      </div>
+
+      <div class="admin-form" [hidden]="!showAddForm">
+        <h3>Dodaj nov izdelek</h3>
+
+        <form (submit)="$event.preventDefault(); addProduct()">
+
+          <label for="product-name">Ime izdelka</label>
+          <input id="product-name" type="text" placeholder="Npr. Kavč Liora" [(value)]="productName"
+            (input)="productName = $any($event.target).value" required>
+
+          <label for="product-price">Cena (€)</label>
+          <input id="product-price" type="number" placeholder="Npr. 1290" [(value)]="productPrice"
+            (input)="productPrice = $any($event.target).value" required>
+
+          <label for="product-category">Kategorija</label>
+          <select id="product-category" (change)="productCategory = $any($event.target).value" required>
+            <option value="">Izberi kategorijo</option>
+            <option value="Kavči">Kavči</option>
+            <option value="Mize">Mize</option>
+            <option value="Stoli">Stoli</option>
+            <option value="Razsvetljava">Razsvetljava</option>
+            <option value="Dodatki">Dodatki</option>
+          </select>
+
+          <div class="form-buttons">
+            <button type="submit" class="add-button">SHRANI IZDELEK</button>
+            <button type="button" class="cancel-button" (click)="toggleAddForm()">
+              PREKLIČI
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <p class="success-message" [hidden]="!productAdded">
+        Izdelek je bil uspešno dodan.
+      </p>
+
+      <section id="products" class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Izdelki</h2>
+            <p>Pregled izdelkov v spletni trgovini</p>
+          </div>
+          <a routerLink="/shop">Odpri trgovino →</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>IZDELEK</th>
+                <th>KATEGORIJA</th>
+                <th>CENA</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Kavč Liora</td>
+                <td>Kavči</td>
+                <td>1.290 €</td>
+                <td><span class="status available">Aktiven</span></td>
+              </tr>
+
+              <tr>
+                <td>Klubska mizica Nola</td>
+                <td>Mize</td>
+                <td>349 €</td>
+                <td><span class="status available">Aktiven</span></td>
+              </tr>
+
+              <tr>
+                <td>Stol Aria</td>
+                <td>Stoli</td>
+                <td>189 €</td>
+                <td><span class="status available">Aktiven</span></td>
+              </tr>
+
+              <tr>
+                <td>Svetilka Elin</td>
+                <td>Razsvetljava</td>
+                <td>129 €</td>
+                <td><span class="status unavailable">Ni na zalogi</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orders" class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Zadnja naročila</h2>
+            <p>Pregled zadnjih opravljenih nakupov</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ŠTEVILKA</th>
+                <th>STRANKA</th>
+                <th>DATUM</th>
+                <th>ZNESEK</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>#1001</td>
+                <td>Eva Novak</td>
+                <td>08. 12. 2026</td>
+                <td>1.290 €</td>
+                <td><span class="status available">Zaključeno</span></td>
+              </tr>
+
+              <tr>
+                <td>#1002</td>
+                <td>Marko Kovač</td>
+                <td>07. 12. 2026</td>
+                <td>349 €</td>
+                <td><span class="status pending">V obdelavi</span></td>
+              </tr>
+
+              <tr>
+                <td>#1003</td>
+                <td>Laura Horvat</td>
+                <td>06. 12. 2026</td>
+                <td>189 €</td>
+                <td><span class="status available">Zaključeno</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="customers" class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Stranke</h2>
+            <p>Osnovni podatki o registriranih strankah</p>
+          </div>
+        </div>
+
+        <div class="customer-info">
+          <div class="user-avatar">E</div>
+          <div>
+            <strong>Eva Novak</strong>
+            <span>eva.novak@email.com</span>
+          </div>
+          <span class="status available">Aktivna stranka</span>
+        </div>
+
+        <div class="customer-info">
+          <div class="user-avatar">M</div>
+          <div>
+            <strong>Marko Kovač</strong>
+            <span>marko.kovac@email.com</span>
+          </div>
+          <span class="status available">Aktivna stranka</span>
+        </div>
+      </section>
+
+    </section>
+  </main>
+</section>
